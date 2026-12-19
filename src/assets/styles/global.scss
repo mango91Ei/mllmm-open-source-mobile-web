@@ -1,0 +1,479 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-y: auto;
+  background: #ffffff;
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', 'STSong', serif;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 暗色主题下根底色取 --qm-page-gradient 收尾色，避免懒加载页首帧白闪 */
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+  background: #06080d;
+}
+
+:root {
+  /* Noto Serif SC 为 webfont，须排最前以保证各设备字形一致 */
+  --font-songti: 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN', '思源宋体', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-kaiti: 'LXGW WenKai', 'STKaiti', 'KaiTi', 'Kaiti SC', cursive, serif;
+  --gold: #fbbf24;
+  --gold2: #f59e0b;
+
+  /* Apple Light 设计令牌（背景 / 卡片 / 文字 / 分割线 / 状态色 / 五行） */
+  /* 面 */
+  --ios-bg: #ffffff;            /* 页面背景：纯白 */
+  --ios-card: #ffffff;          /* 卡片背景：白 + 发丝线 + 柔影 */
+  --ios-fill: #f5f5f7;          /* 次级填充：分段控件轨道 / 小单元格 */
+  --ios-fill-2: #ececf0;        /* 三级填充：按压态 / 内嵌块 */
+
+  /* 文字四级灰阶（Apple 官方阶） */
+  --ios-t1: #1d1d1f;            /* 主文字 */
+  --ios-t2: #6e6e73;            /* 次级文字 */
+  --ios-t3: #aeaeb2;            /* 三级 / 占位 */
+  --ios-t4: #c7c7cc;            /* 四级 / 极弱 */
+
+  /* 线 */
+  --ios-line: rgba(0, 0, 0, 0.08);        /* 发丝分割线 */
+  --ios-line-strong: rgba(0, 0, 0, 0.15); /* 强分割 / 控件描边 */
+
+  /* 交互与状态 */
+  --ios-blue: #007aff;          /* 交互强调（链接 / 选中 / 高亮） */
+  --ios-blue-deep: #0071e3;     /* 主按钮填充 */
+  --ios-blue-press: #0062cc;    /* 主按钮按压 */
+  --ios-green: #34c759;         /* 成功 / 吉 */
+  --ios-red: #ff3b30;           /* 危险 / 凶 */
+  --ios-orange: #ff9500;        /* 警示 */
+  --ios-pink: #ff2d55;          /* 女性 / 标记 */
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+
+  /* 五行（浅底深字，保证对比度） */
+  --wx-wood: #2f9e44;           /* 木 · 绿 */
+  --wx-fire: #e8590c;           /* 火 · 橙红 */
+  --wx-earth: #b45309;          /* 土 · 赭金 */
+  --wx-metal: #64748b;          /* 金 · 银灰 */
+  --wx-water: #2563eb;          /* 水 · 蓝 */
+
+  /* 墨韵金辉色板 */
+  /* 基础色板 */
+  --qm-bg-deep: #06080d;        /* 墨黑底 · bgDeep */
+  --qm-bg-night: #0e131d;       /* 夜空底 · bgNight */
+  --qm-card-bg: #121a29;        /* 卡片底 · cardBg */
+  --qm-gold: #e3c27e;           /* 鎏金 · gold */
+  --qm-gold-bright: #f7e7be;    /* 亮金 · goldBright */
+  --qm-vermilion: #e4695a;      /* 朱砂 · vermilion */
+  --qm-mist-blue: #c4d0df;      /* 灰蓝 · mistBlue */
+  --qm-warm-gray: #9c9078;      /* 暖灰 · warmGray */
+  --qm-gold-deep: #c9a34d;      /* 深金 · goldDeep */
+  --qm-gold-text-gradient: linear-gradient(180deg, #f7e7be 0%, #e3c27e 45%, #c9a34d 100%); /* 金色渐变文字 */
+
+  /* 语义 —— 页面 / 文字 */
+  --qm-page-gradient: linear-gradient(180deg, #0e131d 0%, #06080d 100%);
+  /* 导航栏高度（PsaCompassHeader / AppNav 共用） */
+  --qm-header-h: 54px;
+  --qm-text-main: #efe7d6;      /* 主文字 */
+  --qm-text-label: #655c4c;     /* 标签 */
+  --qm-text-dim: #8b8271;       /* 未选 / 次要 */
+  --qm-on-gold: #1b1204;        /* 金底上的字 */
+
+  /* 语义 —— 线与面 */
+  --qm-line: rgba(227, 194, 126, 0.62);       /* 罗盘环线 / 刻度（22% ~ 62%） */
+  --qm-line-mid: rgba(227, 194, 126, 0.28);
+  --qm-line-faint: rgba(227, 194, 126, 0.22);
+  /* 中性线：弹窗共用的无彩浅灰档，与鎏金边区分 */
+  --qm-line-neutral: #d9d9d9;
+  --qm-card-border: rgba(227, 194, 126, 0.18); /* 顶部信息栏 / 卡片描边 */
+  --qm-cell-bg: rgba(255, 255, 255, 0.03);     /* 宫位卡片底 */
+  --qm-cell-border: rgba(227, 194, 126, 0.13); /* 宫位卡片边 */
+  /* 背景板统一底（--qm-cell-bg 的语义别名） */
+  --qm-panel-bg: var(--qm-cell-bg);
+  /* 卦象分板底 / 外辉（卦象详解卡） */
+  --qm-gua-card-bg: linear-gradient(135deg, rgba(227, 194, 126, 0.08), rgba(201, 163, 77, 0.04));
+  --qm-gua-card-glow: 0 0 10px rgba(227, 194, 126, 0.05), 0 0 20px rgba(201, 163, 77, 0.03);
+  --qm-highlight-bg: rgba(227, 194, 126, 0.1); /* 值符宫填充 */
+  --qm-highlight-border: rgba(227, 194, 126, 0.55); /* 值符宫描边 */
+
+  /* 控件选中下划线 / 主按钮底 / 起名组按钮（--qm-name-fill* 为别名） */
+  --qm-underline: linear-gradient(90deg, transparent 0%, var(--qm-gold) 50%, transparent 100%);
+  --qm-btn-gold-fill: rgba(227, 194, 126, 0.14);        /* 主按钮底（静息 · 纯色平面） */
+  --qm-btn-gold-fill-hover: rgba(227, 194, 126, 0.24);  /* 主按钮底（悬停 / 按压 · 提亮一档） */
+  --qm-name-edge: rgba(227, 194, 126, 0.34);        /* 弹窗确定钮边（静息） */
+  --qm-name-edge-hi: rgba(247, 231, 190, 0.85);     /* 边（悬停 / 按压提亮一档） */
+  --qm-name-fill: var(--qm-btn-gold-fill);          /* 底 = 按钮主背景色（别名） */
+  --qm-name-fill-hover: var(--qm-btn-gold-fill-hover);
+  --qm-name-ring: rgba(247, 231, 190, 0.1);         /* 弹窗「取消」按压底 */
+  --qm-name-cancel-ink: #9a927f;                    /* 弹窗「取消」字（暖灰，主动退到次级） */
+  --qm-name-cancel-edge: rgba(227, 194, 126, 0.2);  /* 弹窗「取消」边（最淡一档发丝线） */
+  --qm-name-ink-hi: #f7e7be;                        /* 弹窗提示正文 + 确定钮字（亮金） */
+
+  --qm-taiji-base: #0a0e17;     /* 太极核心底色 */
+  --qm-taiji-fish: var(--qm-gold); /* 太极阳鱼 / 外环色（暗色跟随鎏金；亮色覆盖为黑 → 黑白太极） */
+
+  /* 语义 —— 盘面文字 */
+  --qm-door-ji: #f7e7be;        /* 八门 · 吉 */
+  --qm-door-xiong: #e4695a;     /* 八门 · 凶 */
+  --qm-door-mid: #b9a88a;       /* 八门 · 中平 */
+  --qm-xing: #c4d0df;           /* 九星 */
+  --qm-shen: #a7987c;           /* 八神 */
+  --qm-gan-tian: #f7e7be;       /* 天盘干 */
+  --qm-gan-di: #7c7466;         /* 地盘干 */
+  --qm-gan-yin: #f0d48a;        /* 隐干 */
+
+  /* 语义 —— 卦名五行配色 */
+  --qm-wx-fire: #e4695a;        /* 火 */
+  --qm-wx-earth: #c9a34d;       /* 土 */
+  --qm-wx-metal: #f7e7be;       /* 金 */
+  --qm-wx-water: #7fb3d8;       /* 水 */
+  --qm-wx-wood: #8fc79a;        /* 木 */
+
+  /* 语义 —— 马星 / 空亡徽标 */
+  --qm-mark-ma: #f2a896;
+  --qm-mark-ma-border: #e4695a;
+  --qm-mark-kong: #aeb8c6;
+  --qm-mark-kong-border: #9aa5b8;
+
+  /* 语义 —— 排盘按钮 */
+  --qm-btn-gradient: linear-gradient(90deg, #e08a0c 0%, #c86a08 55%, #9e4a06 100%);
+  --qm-btn-border: rgba(240, 177, 74, 0.55);
+  --qm-btn-text: #fff6e4;
+
+  /* 语义 —— 底部导航（纯文字配色：切换只改字色，不铺背景块） */
+  --qm-tabbar-bg: rgba(255, 255, 255, 0.045);
+  --qm-tabbar-text: #666666;         /* 未选字：灰黑（中性灰） */
+  --qm-tabbar-active-text: #c9a34d;  /* 选中字 */
+
+  /* 语义 —— Toast（AppToast.vue 使用） */
+  --qm-toast-bg: rgba(10, 8, 20, 0.92);   /* 胶囊玻璃底 */
+  --qm-toast-text: #ffffff;               /* 文案字色 */
+  --qm-toast-gap: 20px;                   /* 与底部导航栏的间距（toast 底边 ↔ tabbar 顶边） */
+  --qm-toast-z: 10001;                    /* 层级：必须高于 Vant 遮罩 2100 / 面板 2101 */
+
+  /* 语义 —— 加载弹窗（AppLoading.vue 使用） */
+  --qm-loading-border-gradient: linear-gradient(135deg, var(--qm-gold-bright) 0%, var(--qm-gold) 30%, var(--qm-gold-deep) 62%, var(--qm-gold) 100%);
+
+  /* 语义 —— 主题联动面（导航底 / 状态遮罩 / 凹槽底 / 内嵌底；亮色见文件尾） */
+  --qm-nav-bg: rgba(14, 19, 29, 0.72);
+  --qm-nav-solid: #0e131d;
+  --qm-state-mask: rgba(6, 8, 13, 0.78);
+  --qm-track-bg: rgba(6, 8, 13, 0.45);
+  --qm-inset-bg: rgba(6, 8, 13, 0.32);
+}
+
+#app {
+  width: 100%;
+  min-height: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+/* 隐藏滚动条，但保留滚动能力 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Vant 4 主题变量覆盖（:root:root 提升优先级） */
+:root:root {
+  /* 基础变量 */
+  --van-primary-color: #007aff;
+  --van-success-color: #34c759;
+  --van-danger-color: #ff3b30;
+  --van-warning-color: #ff9500;
+
+  --van-background: #ffffff;
+  --van-background-2: #f5f5f7;
+
+  --van-text-color: #1d1d1f;
+  --van-text-color-2: #6e6e73;
+  --van-text-color-3: #aeaeb2;
+
+  --van-border-color: rgba(0, 0, 0, 0.1);
+  --van-border-color-light: rgba(0, 0, 0, 0.06);
+  --van-active-color: rgba(0, 0, 0, 0.05);
+  --van-cell-border-color: rgba(0, 0, 0, 0.06);
+
+  /* NavBar
+     Vant 4 令牌名为 --van-nav-bar-background / --van-nav-bar-icon-color，写错会静默回退浅色 */
+  --van-nav-bar-height: var(--qm-header-h);
+  --van-nav-bar-background: rgba(14, 19, 29, 0.72);
+  --van-nav-bar-title-text-color: var(--qm-gold, #e3c27e);
+  --van-nav-bar-title-font-size: 17px;
+  --van-nav-bar-icon-color: var(--qm-gold, #e3c27e);
+
+  /* Button */
+  --van-button-default-background: #f5f5f7;
+  --van-button-default-border-color: rgba(0, 0, 0, 0.1);
+  --van-button-default-color: #1d1d1f;
+  --van-button-primary-background: #0071e3;
+  --van-button-primary-color: #ffffff;
+  --van-button-primary-border-color: #0071e3;
+  --van-button-border-radius: 12px;
+
+  /* Tabbar */
+  --van-tabbar-height: 50px;
+  --van-tabbar-background: rgba(255, 255, 255, 0.94);
+  --van-tabbar-item-text-color: #8e8e93;
+  --van-tabbar-item-active-color: #007aff;
+  --van-tabbar-item-active-background: transparent;
+  --van-tabbar-item-icon-size: 22px;
+  --van-tabbar-item-text-font-size: 16px;
+
+  /* Toast */
+  /* Vant Toast 已弃用，统一走 <AppToast /> + --qm-toast-* 令牌 */
+
+  /* Dialog */
+  --van-dialog-background: #ffffff;
+  --van-dialog-title-text-color: #1d1d1f;
+  --van-dialog-message-text-color: #6e6e73;
+  --van-dialog-confirm-button-text-color: #007aff;
+
+  /* Popup */
+  --van-popup-background: #ffffff;
+  --van-popup-close-icon-color: #1d1d1f;
+
+  /* Empty */
+  --van-empty-description-text-color: #aeaeb2;
+
+  /* Tab / Tabs */
+  --van-tabs-bottom-bar-color: #007aff;
+  --van-tab-active-text-color: #1d1d1f;
+  --van-tab-text-color: #6e6e73;
+
+  /* Field */
+  --van-field-input-text-color: #1d1d1f;
+  --van-field-placeholder-text-color: #c7c7cc;
+
+  /* Loading */
+  --van-loading-text-color: #6e6e73;
+  --van-loading-spinner-color: #007aff;
+
+  /* Picker */
+  --van-picker-background: #ffffff;
+  --van-picker-option-text-color: #1d1d1f;
+  --van-picker-confirm-action-color: #007aff;
+  --van-picker-cancel-action-color: #8e8e93;
+
+  /* Switch */
+  --van-switch-background: rgba(0, 0, 0, 0.12);
+  --van-switch-node-background: #fff;
+
+  /* Image */
+  --van-image-placeholder-background: #f5f5f7;
+}
+
+/* 亮色主题覆盖层（utils/theme.js 切换；仅覆盖同名 --qm-* 令牌） */
+html[data-theme='light'] {
+  /* 基础色板 */
+  --qm-bg-deep: #ececef;        /* 收尾层：轻中性灰 */
+  --qm-bg-night: #f5f5f7;       /* 主页底：Apple 系统浅灰 */
+  --qm-card-bg: #fbfbfc;        /* 卡片：近白（避开纯白与页面底同色） */
+  --qm-gold: #6f6a62;           /* 唯一强调：低饱和石墨金（暖灰，不抢戏） */
+  --qm-gold-bright: #4e4b46;
+  --qm-gold-deep: #878176;
+  --qm-gold-text-gradient: linear-gradient(180deg, #878176 0%, #6f6a62 45%, #4e4b46 100%);
+  --qm-vermilion: #b0524a;
+  --qm-mist-blue: #4c6b85;
+  --qm-warm-gray: #8a8a90;
+
+  /* 页面 / 文字 */
+  --qm-page-gradient: linear-gradient(180deg, #f7f7f9 0%, #ececef 100%);
+  --qm-text-main: #2c2c2e;
+  --qm-text-label: #8e8e93;
+  --qm-text-dim: #6e6e73;
+  --qm-on-gold: #f7f6f3;
+
+  /* 线与面 */
+  --qm-line: rgba(60, 60, 67, 0.36);
+  --qm-line-mid: rgba(60, 60, 67, 0.2);
+  --qm-line-faint: rgba(60, 60, 67, 0.11);
+  --qm-line-neutral: #d7d7dc;
+  --qm-card-border: rgba(60, 60, 67, 0.12);
+  --qm-cell-bg: #fbfbfc;        /* 宫位卡片 / 背景板：近白 */
+  --qm-cell-border: rgba(60, 60, 67, 0.1);
+  /* 别名令牌须在亮层重新声明 */
+  --qm-panel-bg: var(--qm-cell-bg);
+  --qm-underline: linear-gradient(90deg, transparent 0%, var(--qm-gold) 50%, transparent 100%);
+  /* 细阴影：卡片 / 浮层共用，避免逐组件硬编码重影 */
+  --qm-shadow-soft: 0 2px 10px rgba(44, 44, 48, 0.05);
+  --qm-shadow-float: 0 12px 32px rgba(44, 44, 48, 0.1);
+
+  /* 卦象分板底 / 外辉（解卦页四卦卡） */
+  --qm-gua-card-bg: linear-gradient(135deg, rgba(60, 60, 67, 0.045), rgba(60, 60, 67, 0.02));
+  --qm-gua-card-glow: 0 1px 2px rgba(44, 44, 48, 0.03), 0 6px 18px rgba(44, 44, 48, 0.05);
+  --qm-highlight-bg: rgba(60, 60, 67, 0.06);
+  --qm-highlight-border: rgba(60, 60, 67, 0.3);
+
+  /* 按钮主背景色 / 起名组 */
+  --qm-btn-gold-fill: rgba(60, 60, 67, 0.06);
+  --qm-btn-gold-fill-hover: rgba(60, 60, 67, 0.11);
+  --qm-name-edge: rgba(60, 60, 67, 0.26);
+  --qm-name-edge-hi: rgba(60, 60, 67, 0.45);
+  --qm-name-fill: var(--qm-btn-gold-fill);
+  --qm-name-fill-hover: var(--qm-btn-gold-fill-hover);
+  --qm-name-ring: rgba(60, 60, 67, 0.08);
+  --qm-name-cancel-ink: #6e6e73;
+  --qm-name-cancel-edge: rgba(60, 60, 67, 0.18);
+  --qm-name-ink-hi: #4e4b46;
+
+  --qm-taiji-base: #fbfbfc;     /* 太极底 = 近白 */
+  --qm-taiji-fish: #2c2c2e;     /* 太极鱼/环 = 近黑 */
+
+  /* 盘面文字（九宫 / 罗盘文字层随板变浅后压深） */
+  --qm-door-ji: #4e4b46;
+  --qm-door-xiong: #b0524a;
+  --qm-door-mid: #7c7c81;
+  --qm-xing: #4c6b85;
+  --qm-shen: #6e6e73;
+  --qm-gan-tian: #4e4b46;
+  --qm-gan-di: #94949a;
+  --qm-gan-yin: #7b756a;
+
+  /* 卦名五行 */
+  --qm-wx-fire: #b0524a;
+  --qm-wx-earth: #7b756a;
+  --qm-wx-metal: #5f5b54;
+  --qm-wx-water: #4a7394;
+  --qm-wx-wood: #4b7a5c;
+
+  /* 马星 / 空亡徽标（亮色口径：空心描边 + 字色，无实底 / 无辉光） */
+  --qm-mark-ma: #b0524a;
+  --qm-mark-ma-border: #b0524a;
+  --qm-mark-ma-text: #b0524a;
+  --qm-mark-ma-bg: transparent;
+  --qm-mark-kong: #2c2c2e;
+  --qm-mark-kong-border: #2c2c2e;
+  --qm-mark-kong-text: #2c2c2e;
+  --qm-mark-kong-bg: transparent;
+
+  /* 底部导航 */
+  --qm-tabbar-bg: rgba(250, 250, 252, 0.92);
+  --qm-tabbar-text: #909095;
+  --qm-tabbar-active-text: #4e4b46;
+
+  /* 主题联动面（导航 / 遮罩 / 凹槽 / 内嵌底） */
+  --qm-nav-bg: rgba(250, 250, 252, 0.86);
+  --qm-nav-solid: #f7f7f9;
+  --qm-state-mask: rgba(247, 247, 249, 0.88);
+  --qm-track-bg: rgba(60, 60, 67, 0.06);
+  --qm-inset-bg: rgba(60, 60, 67, 0.04);
+
+}
+
+/* 亮色主题 · 底部 Tabbar 全局覆盖（index.vue 内为 scoped，无法加 html 前缀） */
+html[data-theme='light'] .van-tabbar {
+  background: var(--qm-tabbar-bg, rgba(250, 250, 252, 0.92));
+  border-top: 1px solid rgba(60, 60, 67, 0.08);
+  box-shadow: 0 -2px 12px rgba(44, 44, 48, 0.03);
+}
+
+/* 五行色板（星解列表卡与星曜详解页共用，由 .wx-* 挂载变量） */
+.wx-金 {
+  --wx: #f5dc94;
+  --wx-bright: #fff6dd;
+  --wx-deep: #d0ab56;
+  --wx-soft: rgba(245, 220, 148, 0.3);
+}
+
+.wx-木 {
+  --wx: #8fd0a4;
+  --wx-bright: #cdeed7;
+  --wx-deep: #63a37b;
+  --wx-soft: rgba(143, 208, 164, 0.26);
+}
+
+.wx-水 {
+  --wx: #86bce4;
+  --wx-bright: #cbe3f4;
+  --wx-deep: #5589b3;
+  --wx-soft: rgba(134, 188, 228, 0.26);
+}
+
+.wx-火 {
+  --wx: #e88a63;
+  --wx-bright: #fbc4a8;
+  --wx-deep: #b95f38;
+  --wx-soft: rgba(232, 138, 99, 0.26);
+}
+
+.wx-土 {
+  --wx: #c68f52;
+  --wx-bright: #eccb98;
+  --wx-deep: #96683a;
+  --wx-soft: rgba(198, 143, 82, 0.28);
+}
+
+html[data-theme='light'] .wx-金 {
+  --wx: #6f6a62;
+  --wx-bright: #928d82;
+  --wx-deep: #4e4b46;
+  --wx-soft: rgba(111, 106, 98, 0.14);
+}
+
+html[data-theme='light'] .wx-木 {
+  --wx: #4b7a5c;
+  --wx-bright: #6b9b7a;
+  --wx-deep: #366045;
+  --wx-soft: rgba(75, 122, 92, 0.13);
+}
+
+html[data-theme='light'] .wx-水 {
+  --wx: #4a7394;
+  --wx-bright: #6b93b0;
+  --wx-deep: #365c78;
+  --wx-soft: rgba(74, 115, 148, 0.13);
+}
+
+html[data-theme='light'] .wx-火 {
+  --wx: #b0524a;
+  --wx-bright: #c97a6f;
+  --wx-deep: #8e3e38;
+  --wx-soft: rgba(176, 82, 74, 0.12);
+}
+
+html[data-theme='light'] .wx-土 {
+  --wx: #7b756a;
+  --wx-bright: #a09a8e;
+  --wx-deep: #59554e;
+  --wx-soft: rgba(123, 117, 106, 0.14);
+}
